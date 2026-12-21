@@ -1,0 +1,39 @@
+menu_item_id,restaurant_id,item_name,category,list_price,is_vegetarian
+1,1,Paneer Buddha Bowl,Main,12.50,true
+2,2,Masala Dosa,Main,8.75,false
+3,1,Mango Lassi,Drink,3.25,true
+4,3,Chocolate Brownie,Dessert,4.50,true
+5,2,Chana Masala,Main,10.00,false
+6,3,Lemon Tart,Dessert,5.25,true
+7,1,Avocado Salad,Main,11.75,true
+8,2,Garlic Naan,Side,2.50,true
+9,3,Cappuccino,Drink,4.00,true
+10,1,Roasted Veggie Wrap,Main,9.50,true
+11,2,Palak Paneer,Main,11.25,false
+12,3,Blueberry Muffin,Dessert,3.75,true
+13,1,Quinoa Power Bowl,Main,13.00,true
+14,2,Mango Chutney,Side,1.75,true
+15,3,Cold Brew Coffee,Drink,4.50,true
+16,1,Lentil Soup,Main,7.25,true
+17,2,Vegetable Biryani,Main,12.50,false
+18,3,Almond Croissant,Dessert,4.25,true
+19,1,Fresh Orange Juice,Drink,3.75,true
+20,2,Tandoori Chicken,Main,14.00,false
+21,3,Spinach Feta Quiche,Main,8.50,true
+22,1,Chia Pudding,Dessert,5.00,true
+23,2,Paneer Tikka,Main,12.75,false
+24,3,Matcha Latte,Drink,5.25,true
+25,1,Sweet Potato Fries,Side,4.75,true
+26,3,Tomato Basil Soup,Main,6.75,true
+27,1,Berry Smoothie,Drink,6.25,true
+28,2,Aloo Gobi,Main,9.75,false
+29,3,Vanilla Scone,Dessert,3.5,true
+30,1,Chickpea Crunch Salad,Main,10.5,true
+31,2,Rose Milk,Drink,3.5,true
+32,3,Mushroom Toast,Main,8.25,true
+33,1,Coconut Rice Bowl,Main,12.0,true
+34,2,Samosa,Side,2.25,true
+35,3,Iced Mocha,Drink,5.75,true
+36,1,Roasted Beet Salad,Main,10.75,true
+37,2,Jeera Rice,Side,3.25,true
+38,3,Raspberry Danish,Dessert,4.75,true

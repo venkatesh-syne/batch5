@@ -1,0 +1,22 @@
+[
+  {"sale_id": 5001, "patient_id": 201, "medicine_id": 301, "pharmacy_id": 11, "quantity": 2, "sale_date": "2026-12-17"},
+  {"sale_id": 5002, "patient_id": 202, "medicine_id": 302, "pharmacy_id": 12, "quantity": 1, "sale_date": "2026-12-17"},
+  {"sale_id": 5003, "patient_id": 203, "medicine_id": 303, "pharmacy_id": 13, "quantity": 3, "sale_date": "2026-12-18"},
+  {"sale_id": 5004, "patient_id": 204, "medicine_id": 304, "pharmacy_id": 11, "quantity": 1, "sale_date": "2026-12-18"},
+  {"sale_id": 5005, "patient_id": 205, "medicine_id": 305, "pharmacy_id": 12, "quantity": 2, "sale_date": "2026-12-19"},
+  {"sale_id": 5006, "patient_id": 206, "medicine_id": 307, "pharmacy_id": 13, "quantity": 1, "sale_date": "2026-12-19"},
+  {"sale_id": 5007, "patient_id": 207, "medicine_id": 306, "pharmacy_id": 11, "quantity": 1, "sale_date": "2026-12-20"},
+  {"sale_id": 5008, "patient_id": 208, "medicine_id": 310, "pharmacy_id": 12, "quantity": 4, "sale_date": "2026-12-20"},
+  {"sale_id": 5009, "patient_id": 209, "medicine_id": 308, "pharmacy_id": 13, "quantity": 1, "sale_date": "2026-12-21"},
+  {"sale_id": 5010, "patient_id": 210, "medicine_id": 309, "pharmacy_id": 11, "quantity": 5, "sale_date": "2026-12-21"},
+  {"sale_id": 5011, "patient_id": 201, "medicine_id": 307, "pharmacy_id": 12, "quantity": 2, "sale_date": "2026-12-22"},
+  {"sale_id": 5012, "patient_id": 202, "medicine_id": 305, "pharmacy_id": 13, "quantity": 1, "sale_date": "2026-12-22"},
+  {"sale_id": 5013, "patient_id": 203, "medicine_id": 301, "pharmacy_id": 11, "quantity": 2, "sale_date": "2026-12-23"},
+  {"sale_id": 5014, "patient_id": 204, "medicine_id": 310, "pharmacy_id": 12, "quantity": 1, "sale_date": "2026-12-23"},
+  {"sale_id": 5015, "patient_id": 205, "medicine_id": 306, "pharmacy_id": 13, "quantity": 1, "sale_date": "2026-12-24"},
+  {"sale_id": 5016, "patient_id": 206, "medicine_id": 309, "pharmacy_id": 11, "quantity": 2, "sale_date": "2026-12-24"},
+  {"sale_id": 5017, "patient_id": 207, "medicine_id": 303, "pharmacy_id": 12, "quantity": 2, "sale_date": "2026-12-25"},
+  {"sale_id": 5018, "patient_id": 208, "medicine_id": 304, "pharmacy_id": 13, "quantity": 1, "sale_date": "2026-12-25"},
+  {"sale_id": 5019, "patient_id": 209, "medicine_id": 302, "pharmacy_id": 11, "quantity": 1, "sale_date": "2026-12-26"},
+  {"sale_id": 5020, "patient_id": 210, "medicine_id": 308, "pharmacy_id": 12, "quantity": 1, "sale_date": "2026-12-26"}
+]

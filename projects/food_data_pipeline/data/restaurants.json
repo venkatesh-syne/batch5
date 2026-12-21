@@ -1,0 +1,20 @@
+[
+  {
+    "restaurant_id": 1,
+    "restaurant_name": "Green Bowl",
+    "city": "Mumbai",
+    "cuisine": "Healthy"
+  },
+  {
+    "restaurant_id": 2,
+    "restaurant_name": "Spice Route",
+    "city": "Pune",
+    "cuisine": "Indian"
+  },
+  {
+    "restaurant_id": 3,
+    "restaurant_name": "Little Oven",
+    "city": "Bengaluru",
+    "cuisine": "Cafe"
+  }
+]

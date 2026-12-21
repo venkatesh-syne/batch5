@@ -1,0 +1,11 @@
+medicine_id,medicine_name,category,unit_price,requires_prescription
+301,Paracetamol 500mg,Pain relief,2.50,false
+302,Amoxicillin 250mg,Antibiotic,8.75,true
+303,Cetirizine 10mg,Allergy,3.20,false
+304,Metformin 500mg,Diabetes,5.40,true
+305,Omeprazole 20mg,Digestive,4.80,false
+306,Atorvastatin 10mg,Heart health,7.60,true
+307,Vitamin D3 1000IU,Supplement,6.25,false
+308,Salbutamol inhaler,Respiratory,12.00,true
+309,ORS sachet,Hydration,1.50,false
+310,Ibuprofen 200mg,Pain relief,3.75,false

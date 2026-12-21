@@ -1,0 +1,5 @@
+[
+  {"pharmacy_id": 11, "pharmacy_name": "CityCare Pharmacy", "city": "Bengaluru"},
+  {"pharmacy_id": 12, "pharmacy_name": "HealthFirst Drugs", "city": "Chennai"},
+  {"pharmacy_id": 13, "pharmacy_name": "Wellness Corner", "city": "Mumbai"}
+]

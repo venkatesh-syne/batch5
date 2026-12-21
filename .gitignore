@@ -1,0 +1,10 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Generated ETL datasets and logs
+projects/*/output/
+*.log

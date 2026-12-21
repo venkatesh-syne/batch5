@@ -1,0 +1,96 @@
+name: ETL projects
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-etl-projects:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Java for Spark
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install food pipeline dependencies
+        run: python -m pip install -r projects/food_data_pipeline/requirements.txt
+
+      - name: Create and seed food database
+        working-directory: projects/food_data_pipeline
+        env:
+          MYSQL_DATABASE: food_orders
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot < sql/schema.sql
+          python scripts/load_mysql.py
+
+      - name: Run food pipeline with MySQL input and output
+        working-directory: projects/food_data_pipeline
+        env:
+          MYSQL_DATABASE: food_orders
+        run: python food_pipeline.py --mysql
+
+      - name: Install pharmacy pipeline dependencies
+        run: python -m pip install 'pyspark>=3.5,<4.0' mysql-connector-python
+
+      - name: Create and seed pharmacy database
+        working-directory: projects/pharmacy_data_pipeline
+        env:
+          MYSQL_DATABASE: pharmacy
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot < sql/schema.sql
+          python scripts/load_mysql.py
+
+      - name: Compile Airflow DAG
+        run: python -m py_compile projects/pharmacy_data_pipeline/dags/pharmacy_daily_etl.py
+
+      - name: Run pharmacy pipeline with MySQL input and output
+        working-directory: projects/pharmacy_data_pipeline
+        env:
+          MYSQL_DATABASE: pharmacy
+        run: >-
+          spark-submit --packages com.mysql:mysql-connector-j:8.4.0
+          src/pharmacy_etl.py --mysql --output output/sales_analytics
+
+      - name: Upload Parquet outputs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: etl-parquet-outputs
+          path: |
+            projects/food_data_pipeline/output/food_orders.parquet
+            projects/pharmacy_data_pipeline/output/sales_analytics
+          if-no-files-found: error
