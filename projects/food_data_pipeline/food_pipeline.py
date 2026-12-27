@@ -63,6 +63,13 @@ def join_food_data(orders: pd.DataFrame, customers: pd.DataFrame,
     if missing:
         raise ValueError(f"Order data is missing columns: {', '.join(sorted(missing))}")
 
+    customers = customers.rename(columns={"city": "customer_city"}).copy()
+    restaurants = restaurants.rename(columns={
+        "restaurant_name": "restaurant",
+        "city": "restaurant_city",
+    }).copy()
+    menu_items = menu_items.rename(columns={"item_name": "item"}).copy()
+
     result = orders.copy()
     # Keep the dimension tables authoritative when source facts also contain labels.
     result = result.drop(columns=[
@@ -85,8 +92,8 @@ def join_food_data(orders: pd.DataFrame, customers: pd.DataFrame,
         ["customer_id", "restaurant_id", "menu_item_id"]].astype("int64")
     result = result.merge(customers, on="customer_id", how="inner", validate="many_to_one")
     result = result.merge(restaurants, on="restaurant_id", how="inner", validate="many_to_one")
-    result = result.merge(menu_items, on="menu_item_id", how="inner", validate="many_to_one")
-    result["item"] = result["item_name"]
+    result = result.merge(menu_items, on=["menu_item_id", "restaurant_id"], how="inner",
+                          validate="many_to_one")
     result["total_amount"] = (result["quantity"] * result["unit_price"]).round(2)
     result = result.sort_values("order_date").drop_duplicates("order_id", keep="last")
     result["order_date"] = result["order_date"].dt.date
@@ -151,7 +158,7 @@ def main() -> None:
     print(f"Joined {len(orders)} unique order lines across customers, restaurants, and menu items; wrote {args.parquet}")
     if args.mysql:
         write_mysql(orders)
-        print("Upserted orders into MySQL table 'orders'.")
+        print("Upserted orders into MySQL table 'order_analytics'.")
 
 
 if __name__ == "__main__":
