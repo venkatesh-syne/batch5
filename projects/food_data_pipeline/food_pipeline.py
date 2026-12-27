@@ -51,8 +51,12 @@ def read_mysql() -> pd.DataFrame:
             JOIN customers c ON o.customer_id = c.customer_id
             JOIN restaurants r ON o.restaurant_id = r.restaurant_id
             JOIN menu_items m ON o.menu_item_id = m.menu_item_id"""
-        return pd.read_sql(query, connection)
+        cursor = connection.cursor(dictionary=True)
+        cursor.execute(query)
+        return pd.DataFrame(cursor.fetchall())
     finally:
+        if "cursor" in locals():
+            cursor.close()
         connection.close()
 
 
@@ -121,7 +125,18 @@ def write_mysql(orders: pd.DataFrame) -> None:
     columns = ["order_id", "customer_id", "customer_name", "customer_email", "customer_city",
                "restaurant_id", "restaurant", "restaurant_city", "cuisine", "menu_item_id",
                "item", "category", "quantity", "unit_price", "order_date", "total_amount"]
-    orders = orders.rename(columns={"email": "customer_email"})
+    orders = orders.rename(columns={
+        "email": "customer_email",
+        "city": "customer_city",
+        "restaurant_name": "restaurant",
+        "item_name": "item",
+    }).copy()
+    missing = [column for column in columns if column not in orders.columns]
+    if missing:
+        raise ValueError(
+            "Cannot write MySQL analytics data; missing columns: "
+            + ", ".join(missing)
+        )
     try:
         cursor = connection.cursor()
         cursor.executemany(query, [tuple(row) for row in orders[columns].itertuples(index=False, name=None)])
